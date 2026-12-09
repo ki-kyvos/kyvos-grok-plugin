@@ -1,0 +1,76 @@
+{
+  "name": "kyvos",
+  "displayName": "Kyvos",
+  "version": "0.2.0",
+  "description": "Connect Grok Build to Kyvos semantic layer’s MCP server and skills for accurate, high-performance agentic analysis.",
+  "author": {
+    "name": "Kyvos"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "kyvos",
+    "semantic layer",
+    "universal semantic layer",
+    "semantic layer for ai",
+    "semantic layer for analytics",
+    "mcp server",
+    "model context protocol",
+    "governed metrics",
+    "business metrics",
+    "ai agent data access",
+    "data governance",
+    "governed data access",
+    "business context",
+    "context for ai",
+    "ai context layer",
+    "ai accuracy",
+    "natural language query",
+    "semantic modeling",
+    "data relationships",
+    "business ontology",
+    "knowledge graphs",
+    "query optimization",
+    "query acceleration",
+    "cloud cost savings",
+    "analytics performance",
+    "snowflake",
+    "databricks",
+    "google bigquery",
+    "amazon redshift",
+    "microsoft azure",
+    "gcp",
+    "ai analytics",
+    "analytics agents",
+    "conversational analytics"
+  ],
+  "logo": "assets/kyvos-icon.png",
+  "skills": "./skills/",
+  "variables": {
+    "type": "object",
+    "properties": {
+      "KYVOS_BASE_URL": {
+        "type": "string",
+        "title": "Kyvos MCP URL",
+        "description": "Full Kyvos MCP endpoint, e.g. https://mcp.example.com/mcp"
+      },
+      "KYVOS_FOLDER_NAME": {
+        "type": "string",
+        "title": "Kyvos folder name",
+        "description": "Kyvos folder that holds the semantic models, e.g. Sales"
+      },
+      "KYVOS_SPACE_NAME": {
+        "type": "string",
+        "title": "Kyvos AI space name",
+        "description": "Kyvos AI space to use, e.g. Sales Analytics"
+      },
+      "KYVOS_TOOLKIT": {
+        "type": "string",
+        "title": "Kyvos toolkit",
+        "description": "Which Kyvos toolkit the server exposes: building_blocks or insights",
+        "enum": ["building_blocks", "insights"],
+        "default": "building_blocks"
+      }
+    },
+    "required": ["KYVOS_BASE_URL", "KYVOS_FOLDER_NAME", "KYVOS_SPACE_NAME", "KYVOS_TOOLKIT"]
+  }
+}
