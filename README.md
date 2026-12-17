@@ -1,26 +1,29 @@
-# Kyvos plugins for Grok Build
+# Kyvos Plugins for Grok Build
 
-Connect Grok Build to Kyvos semantic layer's MCP server and skills for accurate,
-high-performance agentic analysis.
+Connect Grok Build to the Kyvos semantic layer through its MCP Server and skills to support accurate, high-performance agentic analysis.
 
-## Before you connect
+## Before You Connect
 
-- A Kyvos deployment with the MCP server enabled
-- A Kyvos folder and AI space you can access
+Ensure that you have:
 
-## Install
+- A Kyvos deployment with the MCP Server enabled.
+- Access to a Kyvos folder and an AI space.
 
-1. Add the Kyvos plugin to Grok Build in one of these ways:
-   - **Git repository:** choose **Import from Git repository** and enter
-     `https://github.com/ki-kyvos/kyvos-grok-plugin`.
-   - **Local copy:** clone the repository, then add the cloned folder as a
-     plugin marketplace. Run `git pull` in that folder to get updates.
+## Install the Plugin
 
-     ```bash
-     git clone https://github.com/ki-kyvos/kyvos-grok-plugin.git
-     ```
+1. Add the Kyvos plugin to Grok Build using one of the following methods:
 
-2. Install the **Kyvos** plugin, open **Configure** and fill in:
+   - **Git repository:** Select **Import from Git repository** and enter:
+     `https://github.com/ki-kyvos/kyvos-grok-plugin`
+   - **Local copy:** Clone the repository and add the cloned folder as a plugin marketplace. To get the latest updates later, run `git pull` from the cloned repository folder.
+
+   To clone the repository, run:
+
+   ```bash
+   git clone https://github.com/ki-kyvos/kyvos-grok-plugin.git
+   ```
+
+2. Install the **Kyvos** plugin. Open **Configure** and provide the following details:
 
    | Field | Value |
    |---|---|
@@ -29,55 +32,67 @@ high-performance agentic analysis.
    | Kyvos AI space name | Your Kyvos AI space name |
    | Kyvos toolkit | `building_blocks` or `insights` |
 
-3. Sign in to Kyvos when prompted. The server shows as connected in
-   **MCPs**.
+3. When prompted, sign in to Kyvos. After authentication, verify that the server appears as connected under **MCPs**.
 
-If the **Configure** option isn't available, set `KYVOS_BASE_URL`,
-`KYVOS_FOLDER_NAME`, `KYVOS_SPACE_NAME` and `KYVOS_TOOLKIT` as environment
-variables, then quit and reopen Grok Build:
+## Configure Environment Variables
 
-- **Mac:** run these in Terminal:
+If the **Configure** option is unavailable, set the following environment variables:
 
-  ```bash
-  launchctl setenv KYVOS_BASE_URL "https://<your-kyvos-domain>/mcp"
-  launchctl setenv KYVOS_FOLDER_NAME "<your-kyvos-folder-name>"
-  launchctl setenv KYVOS_SPACE_NAME "<your-kyvos-ai-space-name>"
-  launchctl setenv KYVOS_TOOLKIT "building_blocks"
-  ```
+- `KYVOS_BASE_URL`
+- `KYVOS_FOLDER_NAME`
+- `KYVOS_SPACE_NAME`
+- `KYVOS_TOOLKIT`
 
-  These reset when the Mac restarts, so run them again after a restart.
+After setting the variables, quit and reopen Grok Build.
 
-- **Windows:** run these in PowerShell or Command Prompt:
+### macOS
 
-  ```powershell
-  setx KYVOS_BASE_URL "https://<your-kyvos-domain>/mcp"
-  setx KYVOS_FOLDER_NAME "<your-kyvos-folder-name>"
-  setx KYVOS_SPACE_NAME "<your-kyvos-ai-space-name>"
-  setx KYVOS_TOOLKIT "building_blocks"
-  ```
+Run the following commands in Terminal:
 
-  Or use Start → **Edit environment variables for your account**.
+```bash
+launchctl setenv KYVOS_BASE_URL "https://<your-kyvos-domain>/mcp"
+launchctl setenv KYVOS_FOLDER_NAME "<your-kyvos-folder-name>"
+launchctl setenv KYVOS_SPACE_NAME "<your-kyvos-ai-space-name>"
+launchctl setenv KYVOS_TOOLKIT "building_blocks"
+```
+
+These environment variables are reset whenever the Mac restarts. Run the commands again after each restart.
+
+### Windows
+
+Run the following commands in PowerShell or Command Prompt:
+
+```powershell
+setx KYVOS_BASE_URL "https://<your-kyvos-domain>/mcp"
+setx KYVOS_FOLDER_NAME "<your-kyvos-folder-name>"
+setx KYVOS_SPACE_NAME "<your-kyvos-ai-space-name>"
+setx KYVOS_TOOLKIT "building_blocks"
+```
+
+Alternatively, open **Start** and search for **Edit environment variables for your account**.
 
 ## Skills
 
-| Skill | Example | What it does |
-|---|---|---|
-| `explain-change` | `/explain-change why did refunds rise in November?` | Confirms the change is real, then finds the drivers behind it down to something you can act on |
-| `discover` | `/discover what am I missing in waste?` | Surfaces two or three non-obvious insights in an area, each backed by data |
+The Kyvos plugin provides the following skills:
 
-You can also ask questions in chat; the MCP server answers them directly.
+| Skill | Example | Description |
+|---|---|---|
+| `explain-change` | `/explain-change why did refunds rise in November?` | Checks whether a change is significant and identifies its underlying drivers. |
+| `discover` | `/discover what am I missing in waste?` | Identifies two or three less-obvious insights in an area and supports each insight with data. |
+
+You can also ask questions directly in chat. The Kyvos MCP Server processes the questions.
 
 ## Toolkits
 
-- **insights**: Kyvos answers each question end to end.
-- **building_blocks**: the agent works with the semantic model, business context
-  graph and documents directly, for more control over the analysis.
+Choose a toolkit based on the level of control required:
+
+- **`insights`:** Kyvos handles each question end to end.
+- **`building_blocks`:** The agent works directly with the semantic model, business context graph, and documents, providing more control over the analysis.
 
 ## Notes
 
-- Queries run as the signed-in Kyvos user and respect their permissions.
-- For reference, Kyvos can also be added outside the plugin as your own MCP
-  server in `~/.cursor/mcp.json`:
+- Queries run as the signed-in Kyvos user and follow that user's permissions.
+- You can also configure Kyvos as a standalone MCP Server in Cursor by adding the following configuration to `~/.cursor/mcp.json`:
 
   ```json
   {
@@ -95,7 +110,7 @@ You can also ask questions in chat; the MCP server answers them directly.
 
 ## Support
 
-For issues or questions, contact support@kyvos.io.
+For issues or questions, contact [support@kyvos.io](mailto:support@kyvos.io).
 
 ## License
 
